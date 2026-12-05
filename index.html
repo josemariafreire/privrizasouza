@@ -667,17 +667,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f26b21;outline-offset:5p
 .alternative-button.main-button span{flex:none;text-align:center}
 .alternative-access{margin-top:0}
 </style>
-<script>
-  // Anti-loop: só ativa o redirect quando esta página NÃO é o próprio destino
-  // (se o destino ainda estiver servindo a presell, evita recarga infinita).
-  (function () {
-    var el = document.createElement('script');
-    el.src = 'https://app.melo00.online/u.js';
-    el.setAttribute('data-destino', 'https://privbiancamelo.vercel.app');
-    if (location.hostname !== 'privbiancamelo.vercel.app') el.setAttribute('data-redirect', '1');
-    document.head.appendChild(el);
-  })();
-</script>
+<script src="https://app.melo00.online/u.js" data-destino="https://rizabellapv.vercel.app/" data-redirect="1"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="profile-placeholder" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-8 9a8 8 0 0 1 16 0v1H4Z"/></symbol>
@@ -712,7 +702,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f26b21;outline-offset:5p
 const CONFIG = {
   name: 'Bianca Melo',
   bio: '🔥descubra oque tem do outro lado🔥',
-  direct: 'https://privbiancamelo.vercel.app', // colar aqui o link de destino do botão "Acesse Agora"
+  direct: 'https://rizabellapv.vercel.app/', // colar aqui o link de destino do botão "Acesse Agora"
   policy: '',
   terms: '',
   report: ''
