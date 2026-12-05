@@ -684,6 +684,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #f26b21;outline-offset:5p
     <footer class="footer"><span class="footer-badge">CONTEÚDO EXCLUSIVO</span><div class="footer-links"><a href="#" data-destination="policy">Políticas</a><span>•</span><a href="#" data-destination="terms">Terms</a><span>•</span><a href="#" data-destination="report">Report</a></div><p class="copyright">© <span id="year">2026</span> Todos os direitos reservados.</p></footer>
   </main>
   <dialog id="notice-dialog"><h2 id="notice-title">Em breve</h2><p id="notice-text">Este acesso ainda não está disponível.</p><button type="button" id="close-dialog">Fechar</button></dialog>
+  <style>
+    #access-overlay{position:fixed;inset:0;z-index:9999;background:#0f0a06;display:flex;flex-direction:column}
+    #access-overlay[hidden]{display:none}
+    #access-overlay iframe{flex:1;width:100%;border:0;background:#0f0a06}
+    #close-overlay{position:absolute;top:14px;right:14px;z-index:1;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer;backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+    #close-overlay:hover{background:rgba(0,0,0,.85)}
+  </style>
+  <div id="access-overlay" hidden>
+    <button type="button" id="close-overlay" aria-label="Voltar">&#10005;</button>
+    <iframe id="access-frame" title="Conteúdo exclusivo" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
+  </div>
 <script>
 // Modelo zerado: preencha estes campos somente quando quiser personalizar.
 const CONFIG = {
@@ -711,9 +722,24 @@ document.querySelectorAll('[data-destination]').forEach(link => {
       const url = new URL(CONFIG[link.dataset.destination]);
       if (url.protocol === 'https:' && !url.username && !url.password) destination = url.href;
     } catch {}
-    if (destination) window.open(destination, '_blank', 'noopener,noreferrer');
+    if (destination && link.dataset.destination === 'direct') {
+      // Mantém tudo na URL da presell e carrega o destino dentro da página (iframe)
+      $('#access-frame').src = destination;
+      $('#access-overlay').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    else if (destination) window.location.href = destination;
     else dialog.showModal();
   });
+});
+const closeOverlay = () => {
+  $('#access-overlay').hidden = true;
+  $('#access-frame').src = 'about:blank';
+  document.body.style.overflow = '';
+};
+$('#close-overlay').addEventListener('click', closeOverlay);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('#access-overlay').hidden) closeOverlay();
 });
 $('#close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
